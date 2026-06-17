@@ -1,0 +1,15 @@
+*.xcuserstate
+xcuserdata/
+.DS_Store
+*.xcworkspace/xcuserdata
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+__pycache__/
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+.env

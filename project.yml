@@ -1,0 +1,42 @@
+name: SkyHopper
+options:
+  bundleIdPrefix: com.genek443
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.2"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    ENABLE_BITCODE: NO
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+
+targets:
+  SkyHopper:
+    type: application
+    platform: iOS
+    sources:
+      - path: SkyHopper
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.genek443.skyhopper
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: SkyHopper/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+      configs:
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+    dependencies:
+      - sdk: SpriteKit.framework
+      - sdk: CoreMotion.framework
+      - sdk: GameKit.framework
+    preBuildScripts:
+      - name: SwiftLint
+        script: |
+          if which swiftlint > /dev/null; then
+            swiftlint
+          fi
